@@ -6,7 +6,7 @@
 const CONFIG = {
   // WhatsApp number with country code, digits only, e.g. "919876543210".
   // Leave empty to keep the WhatsApp button in demo mode.
-  whatsappNumber: "",
+  whatsappNumber: "918670157597",
   whatsappMessage: "Hi RS Power and Infra, I'd like to know more about solar for my property.",
 };
 
