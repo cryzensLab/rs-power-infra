@@ -4,19 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>RSPI | Industrial Solar &amp; Building Automation</title>
-  <meta name="description" content="RSPI (RS Power and Infra), authorised Waaree solar dealer: solar for industries to cut electricity costs, plus building automation to control your whole building from one app." />
+  <meta name="description" content="RSPI (RS Power and Infra), authorised Waaree solar dealer: industrial solar to cut electricity costs, plus building automation and electrical control panels." />
   <meta property="og:title" content="RSPI | Industrial Solar &amp; Building Automation" />
   <meta property="og:description" content="Solar for industries from an authorised Waaree dealer, plus one-app building automation." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/about-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#145277" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/logo/favicon.png" />
-  <link rel="stylesheet" href="css/style.css?v=59" />
+  <link rel="stylesheet" href="css/style.css?v=66" />
   <script>try{if(sessionStorage.getItem("rs-wipe")==="1")document.documentElement.classList.add("is-arriving")}catch(e){}</script>
 </head>
 <body class="has-topnav">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Loader -->
   <div class="loader" aria-hidden="true">
@@ -51,7 +54,6 @@
         <a href="control-panels.html">Control Panels</a>
         <a href="building-automation.html">Building Automation</a>
         <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
       </nav>
       <div class="header__cta">
         <a href="contact.html" class="btn btn--sun magnetic">Contact Us <svg class="i"><use href="#i-arrow-right"/></svg></a>
@@ -59,19 +61,22 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- 1. HERO: what we do in one glance -->
     <section class="hero" id="top">
       <div class="hero__bg">
-        <!-- Hero slideshow: changes every 5s. Swap these src values with your own photos (2000px wide recommended). -->
-        <img class="hero__slide is-active" src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=2000&q=80" alt="Solar panel array against the sky" fetchpriority="high" />
-        <img class="hero__slide" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2000&q=80" alt="Rows of solar panels in sunlight" />
-        <img class="hero__slide" src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=2000&q=80" alt="Solar panels" />
+        <!-- Hero slideshow: 2 videos + 2 images, changes every 5s. -->
+        <video class="hero__slide is-active" src="assets/video/12850009_3840_2160_30fps.mp4" poster="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&amp;fit=crop&amp;w=2000&amp;q=80" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <video class="hero__slide" src="assets/video/15987671_3840_2160_60fps.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <img class="hero__slide" src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=2000&q=80" width="2000" height="1333" alt="Solar panel array against the sky" loading="lazy" />
+        <img class="hero__slide" src="assets/images/ba-hero.jpg" width="1344" height="756" alt="Modern commercial office lobby with smart building touch control panel" loading="lazy" />
       </div>
-      <div class="hero__dots" aria-label="Hero images">
-        <button class="is-active" aria-label="Image 1"><span></span></button>
-        <button aria-label="Image 2"><span></span></button>
-        <button aria-label="Image 3"><span></span></button>
+      <div class="hero__dots" aria-label="Hero slideshow controls">
+        <button type="button" class="is-active" aria-current="true" aria-label="Slide 1: Solar power for industries"><span></span></button>
+        <button type="button" aria-label="Slide 2: Commercial solar installations"><span></span></button>
+        <button type="button" aria-label="Slide 3: Genuine Waaree solar"><span></span></button>
+        <button type="button" aria-label="Slide 4: Building automation"><span></span></button>
+        <button type="button" class="hero__pause" aria-pressed="false" aria-label="Pause slideshow"><svg class="i"><use href="#i-pause"/></svg></button>
       </div>
 
       <div class="container hero__top">
@@ -79,11 +84,12 @@
           <svg class="i"><use href="#i-shield"/></svg>
           <b>Authorised <em>Waaree</em> Dealer</b><i aria-hidden="true">·</i>Industrial solar specialists
         </span>
-        <!-- Rotating headlines: one per hero image, changes with the slide. .hl phrases are yellow. -->
-        <h1 class="hero__tagline" data-hero-fade aria-live="polite">
+        <!-- Rotating headlines: one per hero slide, changes with the slide. .hl phrases are yellow. -->
+        <h1 class="hero__tagline" data-hero-fade>
           <span class="is-active"><strong class="hl">Solar power for industries</strong> that cuts your electricity costs</span>
-          <span>Lower power bills and fast payback with genuine <strong class="hl">Waaree solar</strong></span>
-          <span>Control your whole building from <strong class="hl">one app</strong></span>
+          <span aria-hidden="true">Clean energy built for <strong class="hl">factories, warehouses</strong> and offices</span>
+          <span aria-hidden="true">Lower power bills and fast payback with genuine <strong class="hl">Waaree solar</strong></span>
+          <span aria-hidden="true">Control your whole building from <strong class="hl">one app</strong></span>
         </h1>
         <p class="hero__sub" data-hero-fade>Industrial &amp; commercial solar <i aria-hidden="true">·</i> Building automation <i aria-hidden="true">·</i> Homes too</p>
         <div class="hero__actions" data-hero-fade>
@@ -124,6 +130,11 @@
             </ul>
             <a href="building-automation.html" class="division__link">Explore Building Automation <svg class="i"><use href="#i-arrow-right"/></svg></a>
           </article>
+        </div>
+        <div class="heritage-strip" data-reveal>
+          <span class="heritage-strip__icon"><svg class="i"><use href="#i-panel"/></svg></span>
+          <p><strong>Also manufacturing Electrical Control Panels</strong> — LT distribution, PCC, MCC, APFC and automation panels backed by 25+ years of panel engineering experience.</p>
+          <a href="control-panels.html" class="heritage-strip__link">Explore Control Panels <svg class="i"><use href="#i-arrow-right"/></svg></a>
         </div>
       </div>
     </section>
@@ -182,7 +193,6 @@
             </div>
             <div class="cta__proof">
               <div><b>Authorised</b><small>Waaree solar dealer</small></div>
-              <div class="avatars" aria-hidden="true"><span>RS</span><span>☀</span><span>⚡</span><span>+</span></div>
             </div>
           </div>
           <div class="cta__visual">
@@ -207,10 +217,10 @@
     <div class="container footer__grid">
       <div class="footer__brand">
         <a href="index.html" class="logo-slot"><img class="logo-img" src="assets/logo/logo.png" width="1000" height="465" alt="RS Power and Infra" /></a>
-        <p>Authorised Waaree solar dealer for commercial, industrial and residential clients, with building automation for smarter, more efficient buildings.</p>
+        <p>Authorised Waaree solar dealer for commercial, industrial and residential clients, with building automation and 25+ years of electrical control panel expertise.</p>
         <div class="footer__contact">
           <a href="tel:+918670157597"><svg class="i"><use href="#i-phone"/></svg> +91 8670157597</a>
-          <a href="mailto:info@rspowerinfra.com"><svg class="i"><use href="#i-mail"/></svg> info@rspowerinfra.com</a>
+          <a href="mailto:rspowerandinfra@gmail.com"><svg class="i"><use href="#i-mail"/></svg> rspowerandinfra@gmail.com</a>
         </div>
       </div>
       <div><h4>Solar</h4><ul><li><a href="solar.html">Corporates &amp; industries</a></li><li><a href="solar-residential.html">Residences</a></li><li><a href="solar-water-pump.html">Solar water pump</a></li><li><a href="solar-rural.html">Rural energy access</a></li></ul></div>
@@ -243,7 +253,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/main.js?v=60"></script>
+  <script src="js/main.js?v=67"></script>
 </body>
 </html>

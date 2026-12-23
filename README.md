@@ -13,18 +13,19 @@ npx http-server -p 5500 -c-1
 
 | What | Where |
 |---|---|
-| **WhatsApp number** | `js/main.js` → `CONFIG.whatsappNumber` (e.g. `"919876543210"`). Until it's set, WhatsApp buttons show a "coming soon" message. |
-| **Logo** | Official artwork is in `assets/logo/`: `logo.png` (header, menu, footer; sits on a white plate so it reads on dark backgrounds), `favicon.png`, and `logo-letters/bolt/dot.webp` (the three parts animated by the loading screen). To change it, replace those files, keeping the three loader parts the same size so they stack. |
-| **Hero slideshow** (3 images, 2000px wide) | `index.html` → the three `<img class="hero__slide">` tags at the top. To add or remove a slide, also add or remove a button in `.hero__dots`. |
+| **WhatsApp number** | `js/main.js` → `CONFIG.whatsappNumber` (currently `"918670157597"`). Each service page sets a contextual `data-whatsapp` message. |
+| **Logo** | Official artwork is in `assets/logo/`: `logo.png` (header, menu, footer; sits on a white plate so it reads clearly on dark surfaces), `favicon.png`, and `logo-letters/bolt/dot.webp` (the three parts animated by the loading screen). To change it, replace those files, keeping the three loader parts the same size so they stack. |
+| **Hero slideshow** (2 videos + 2 images) | `index.html` → the `.hero__slide` `<video>` and `<img>` tags at the top. Compress 4K videos to 1080p MP4 (<10 MB) before publishing. To add or remove a slide, also update `.hero__dots` and `.hero__tagline` spans. |
 | **Subsidy figure** | The PM Surya Ghar "up to ₹78,000" line is in the "Also for homes" band on `solar.html` and in the FAQ on `contact.html`. Check it against pmsuryaghar.gov.in. |
 | **Solar content** | `solar.html`: benefits for industries, what we build, Waaree products, how it works, and a short "also for homes" band. Home gives a one-screen overview of both services. The "40% accelerated depreciation" and "3–5 year payback" claims (Home, Solar, FAQ) are typical figures; keep the footnote. |
 | **Building automation demo** | `building-automation.html` → the `.phone` mockup. Tiles are plain buttons with `data-watts`; the live count and kW are worked out in `initBADemo()` in `js/main.js`. |
 | **Product images** | Module, inverter, solar kit and energy storage use official Waaree images from waaree.com (`assets/images/products/`). |
 | **Team** | `about.html` → the four `.team-card` blocks under "Our team": replace the name and role, and swap the silhouette for `<img src="assets/team/name.jpg" alt="Full name" loading="lazy" />` (photos go in `assets/team/`, about 800 × 1000px). Duplicate or delete cards as needed. |
-| **Phone, email, address** | Search all pages for `+91 00000 00000`, `info@rspowerinfra.com` and `Your office address here`. |
+| **Social share image** | `og:image` tags currently point to relative paths under `assets/images/`; prepend your live `https://` domain before launch so WhatsApp/LinkedIn previews render reliably. |
+| **Phone, email, address** | Phone is `+91 8670157597`, email is `rspowerandinfra@gmail.com`. Update office address on `contact.html` (`Your office address here`) when ready. |
 | **Google Map** | `contact.html` → iframe `src`: replace `q=India&z=5` with your address. |
 | **Social links** | Footer `.socials` links (currently `#`). |
 
-The contact form has no backend yet. It validates the fields and shows a thank-you message, and once a WhatsApp number is set it also opens the enquiry in WhatsApp. To get enquiries by email, connect a service like Formspree.
+The contact form has no backend yet. It validates fields, shows a clear summary, and offers direct **Send on WhatsApp** and **Send via Email (`rspowerandinfra@gmail.com`)** buttons without prematurely clearing input. To receive enquiries automatically by email, connect a service like Formspree.
 
-After editing CSS or JS on a live server, bump `?v=59` in the `<link>` and `<script>` tags so visitors get the new version.
+After editing CSS or JS on a live server, bump `?v=` in the `<link>` and `<script>` tags (currently `style.css?v=66` and `main.js?v=67`) so visitors get the new version.

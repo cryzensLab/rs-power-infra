@@ -4,19 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Contact Us | RSPI</title>
-  <meta name="description" content="Contact RSPI (RS Power and Infra) about commercial, industrial or home solar, or building automation." />
+  <meta name="description" content="Contact RSPI (RS Power and Infra) about commercial, industrial or home solar, electrical control panels, or building automation." />
   <meta property="og:title" content="Contact Us | RSPI" />
   <meta property="og:description" content="Tell us about your project and our team will get back to you." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/contact-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#145277" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/logo/favicon.png" />
-  <link rel="stylesheet" href="css/style.css?v=59" />
+  <link rel="stylesheet" href="css/style.css?v=66" />
   <script>try{if(sessionStorage.getItem("rs-wipe")==="1")document.documentElement.classList.add("is-arriving")}catch(e){}</script>
 </head>
 <body class="has-topnav">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <div class="loader" aria-hidden="true">
     <div class="loader__inner">
@@ -50,7 +53,6 @@
         <a href="control-panels.html">Control Panels</a>
         <a href="building-automation.html">Building Automation</a>
         <a href="about.html">About</a>
-        <a href="contact.html" aria-current="page">Contact</a>
       </nav>
       <div class="header__cta">
         <a href="tel:+918670157597" class="btn btn--sun magnetic">Call Now <svg class="i"><use href="#i-phone"/></svg></a>
@@ -58,7 +60,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Page hero -->
     <section class="page-hero">
       <div class="hero__bg">
@@ -67,7 +69,7 @@
       <div class="container">
         <nav class="crumbs" data-hero-fade aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></nav>
         <h1 class="page-hero__title" data-split="chars" data-hero-title>Let's Talk</h1>
-        <p class="page-hero__sub" data-hero-fade>Tell us about your solar or building automation project and our team will get back to you.</p>
+        <p class="page-hero__sub" data-hero-fade>Tell us about your solar, electrical control panel or building automation project and our team will get back to you.</p>
       </div>
     </section>
 
@@ -85,9 +87,9 @@
               <span class="info-card__icon"><svg class="i"><use href="#i-phone"/></svg></span>
               <span><small>Call us</small><b>+91 8670157597</b></span>
             </a>
-            <a class="info-card" href="mailto:info@rspowerinfra.com">
+            <a class="info-card" href="mailto:rspowerandinfra@gmail.com">
               <span class="info-card__icon"><svg class="i"><use href="#i-mail"/></svg></span>
-              <span><small>Email</small><b>info@rspowerinfra.com</b></span>
+              <span><small>Email</small><b>rspowerandinfra@gmail.com</b></span>
             </a>
             <a class="info-card" href="#" data-whatsapp>
               <span class="info-card__icon"><svg class="i"><use href="#i-whatsapp"/></svg></span>
@@ -102,74 +104,88 @@
               <span><small>Working hours</small><b>Mon – Sat, 9:30 AM – 7:00 PM</b></span>
             </div>
           </div>
-
-          <p class="shop-note" data-reveal>Looking for solar products? Waaree products are also available on <a href="https://shop.waaree.com" target="_blank" rel="noopener">shop.waaree.com</a>. Contact us for installation and subsidy support.</p>
         </div>
 
         <div class="form-card" data-reveal>
           <h3>Tell us about your project</h3>
-          <p>Share what you need and we'll get back to you.</p>
+          <p>Fill out your details below, then send directly via WhatsApp or email.</p>
           <form id="contact-form" novalidate>
             <div class="form-grid">
               <div class="field">
                 <label for="c-name">Full name *</label>
-                <input class="input" id="c-name" name="name" type="text" autocomplete="name" placeholder="Your name" />
-                <span class="field__err"></span>
+                <input class="input" id="c-name" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-required="true" aria-describedby="err-name" />
+                <span class="field__err" id="err-name" role="alert"></span>
               </div>
               <div class="field">
                 <label for="c-phone">Mobile number *</label>
-                <input class="input" id="c-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" />
-                <span class="field__err"></span>
+                <input class="input" id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required aria-required="true" aria-describedby="err-phone" />
+                <span class="field__err" id="err-phone" role="alert"></span>
               </div>
-              <div class="field">
+              <div class="field field--full">
                 <label for="c-email">Email</label>
-                <input class="input" id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
-                <span class="field__err"></span>
+                <input class="input" id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="err-email" />
+                <span class="field__err" id="err-email" role="alert"></span>
               </div>
               <div class="field field--full">
                 <label for="c-service">What do you need? *</label>
-                <select class="select" id="c-service" name="service">
+                <select class="select" id="c-service" name="service" required aria-required="true" aria-describedby="err-service">
                   <option value="">Select…</option>
-                  <option>Solar – Commercial / Industrial</option>
-                  <option>Solar – Home / Housing society</option>
-                  <option>Solar Products – Supply / Distribution</option>
-                  <option>Solar Water Pump</option>
-                  <option>Solar for Rural / Off-grid</option>
-                  <option>Electrical Control Panels</option>
-                  <option>Building Automation – BMS</option>
-                  <option>Building Automation – Smart lighting</option>
-                  <option>Not sure / Other</option>
+                  <optgroup label="Solar Solutions">
+                    <option value="Solar – Commercial / Industrial">Solar – Commercial / Industrial</option>
+                    <option value="Solar – Home / Housing society">Solar – Home / Housing society</option>
+                    <option value="Solar Products – Supply / Distribution">Solar Products – Supply / Distribution</option>
+                    <option value="Solar Water Pump">Solar Water Pump</option>
+                    <option value="Solar for Rural / Off-grid">Solar for Rural / Off-grid</option>
+                  </optgroup>
+                  <optgroup label="Electrical Panels">
+                    <option value="Electrical Control Panels">Electrical Control Panels (LT / PCC / MCC / APFC)</option>
+                  </optgroup>
+                  <optgroup label="Building Automation">
+                    <option value="Building Automation – BMS">Building Automation – BMS</option>
+                    <option value="Building Automation – Smart lighting">Building Automation – Smart lighting</option>
+                  </optgroup>
+                  <optgroup label="Other">
+                    <option value="Not sure / Other">Not sure / Other</option>
+                  </optgroup>
                 </select>
-                <span class="field__err"></span>
+                <span class="field__err" id="err-service" role="alert"></span>
               </div>
               <div class="field field--full">
                 <label for="c-property">Property / project type *</label>
-                <select class="select" id="c-property" name="property">
+                <select class="select" id="c-property" name="property" required aria-required="true" aria-describedby="err-property">
                   <option value="">Select…</option>
                   <option>Factory / Industry</option>
                   <option>Commercial / Office</option>
                   <option>Institutional / Educational</option>
                   <option>Housing Society</option>
                   <option>Home</option>
+                  <option>Farm / Agriculture</option>
                   <option>Other</option>
                 </select>
-                <span class="field__err"></span>
+                <span class="field__err" id="err-property" role="alert"></span>
               </div>
-              <div class="field field--full">
-                <label for="c-bill">Average monthly electricity bill (₹), for solar enquiries</label>
-                <input class="input" id="c-bill" name="bill" type="number" inputmode="numeric" placeholder="e.g. 3000" />
+              <div class="field field--full" data-solar-only>
+                <label for="c-bill">Average monthly electricity bill (₹)</label>
+                <input class="input" id="c-bill" name="bill" type="number" min="0" inputmode="numeric" placeholder="e.g. 150000" aria-describedby="err-bill" />
+                <span class="field__err" id="err-bill" role="alert"></span>
               </div>
               <div class="field field--full">
                 <label for="c-msg">Message</label>
                 <textarea class="textarea" id="c-msg" name="message" placeholder="Tell us about your requirement…"></textarea>
               </div>
             </div>
-            <button type="submit" class="btn calc__btn magnetic">Send Enquiry <svg class="i"><use href="#i-arrow-right"/></svg></button>
+            <button type="submit" class="btn calc__btn magnetic">Continue to Send <svg class="i"><use href="#i-arrow-right"/></svg></button>
           </form>
-          <div class="form-success" role="status">
+          <div class="form-success" role="status" tabindex="-1">
             <svg class="i"><use href="#i-check-circle"/></svg>
-            <h3>Thank you!</h3>
-            <p>We've received your enquiry. Our team will contact you shortly.</p>
+            <h3>Your enquiry is ready to send</h3>
+            <p>Choose WhatsApp or email below to send these details to our team. We typically reply within a few hours on working days.</p>
+            <pre class="form-summary" data-form-summary></pre>
+            <div class="form-ready__actions">
+              <a href="#" class="btn magnetic" data-send-wa target="_blank" rel="noopener"><svg class="i"><use href="#i-whatsapp"/></svg> Send on WhatsApp</a>
+              <a href="mailto:rspowerandinfra@gmail.com" class="btn btn--outline magnetic" data-send-mail><svg class="i"><use href="#i-mail"/></svg> Send via Email</a>
+            </div>
+            <button type="button" class="form-ready__reset" data-form-reset>Edit details or send another enquiry</button>
           </div>
         </div>
       </div>
@@ -213,6 +229,18 @@
             <div class="faq-a"><div><p>It lets you control your building's lights, switches, fans, AC and more from one app or wall panel, with schedules and one-tap scenes, so nothing is left running by mistake.</p></div></div>
           </div>
           <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">What types of electrical control panels do you build? <span><svg class="i"><use href="#i-plus"/></svg></span></button>
+            <div class="faq-a"><div><p>With 25+ years of panel engineering experience, we design, manufacture, test, install and commission LT distribution panels, PCC, MCC, APFC, electrical automation panels and custom control systems tailored to your load and site layout.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Can you work from our single-line diagram or BOQ? <span><svg class="i"><use href="#i-plus"/></svg></span></button>
+            <div class="faq-a"><div><p>Yes. Share your single-line diagram (SLD), load list or BOQ over WhatsApp or email and we will prepare a panel layout, specification sheet and quote before manufacturing.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Do you supply standalone Waaree solar products? <span><svg class="i"><use href="#i-plus"/></svg></span></button>
+            <div class="faq-a"><div><p>Yes. As an authorised Waaree dealer we supply genuine modules, inverters, solar kits and storage systems with full installation and subsidy support. Products are also listed online at <a href="https://shop.waaree.com" target="_blank" rel="noopener">shop.waaree.com</a>.</p></div></div>
+          </div>
+          <div class="faq-item">
             <button class="faq-q" aria-expanded="false">Do you install solar for homes too? <span><svg class="i"><use href="#i-plus"/></svg></span></button>
             <div class="faq-a"><div><p>Yes. We install rooftop solar for homes and housing societies, and help with the PM Surya Ghar subsidy of up to ₹78,000 for eligible homes.</p></div></div>
           </div>
@@ -225,10 +253,10 @@
     <div class="container footer__grid">
       <div class="footer__brand">
         <a href="index.html" class="logo-slot"><img class="logo-img" src="assets/logo/logo.png" width="1000" height="465" alt="RS Power and Infra" /></a>
-        <p>Authorised Waaree solar dealer for commercial, industrial and residential clients, with building automation for smarter, more efficient buildings.</p>
+        <p>Authorised Waaree solar dealer for commercial, industrial and residential clients, with building automation and 25+ years of electrical control panel expertise.</p>
         <div class="footer__contact">
           <a href="tel:+918670157597"><svg class="i"><use href="#i-phone"/></svg> +91 8670157597</a>
-          <a href="mailto:info@rspowerinfra.com"><svg class="i"><use href="#i-mail"/></svg> info@rspowerinfra.com</a>
+          <a href="mailto:rspowerandinfra@gmail.com"><svg class="i"><use href="#i-mail"/></svg> rspowerandinfra@gmail.com</a>
         </div>
       </div>
       <div><h4>Solar</h4><ul><li><a href="solar.html">Corporates &amp; industries</a></li><li><a href="solar-residential.html">Residences</a></li><li><a href="solar-water-pump.html">Solar water pump</a></li><li><a href="solar-rural.html">Rural energy access</a></li></ul></div>
@@ -260,7 +288,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/main.js?v=60"></script>
+  <script src="js/main.js?v=67"></script>
 </body>
 </html>
